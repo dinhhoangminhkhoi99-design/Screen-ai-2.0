@@ -10,8 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Giai nen
-        run: unzip -q ScreenAI.zip
-      - uses: actions/setup-java@v4
+        run: |
+          ls -la
+          for f in *.zip; do unzip -qo "$f"; done
         with:
           distribution: temurin
           java-version: 17
@@ -24,4 +25,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ScreenAI-apk
-          path: ScreenAI/app/build/outputs/apk/
+          ScreenAI/app/build/outputs/apk/debug/app-debug.apk
